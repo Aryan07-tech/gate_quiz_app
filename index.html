@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00e5ff">  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE Quiz App 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPGRlZnM+CiAgICA8IS0tIEJhY2tncm91bmQgZ3JhZGllbnQgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTBjMTAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTExODIwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgoKICAgIDwhLS0gQWNjZW50IGdsb3cgZ3JhZGllbnQgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBlNWZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdiMmZmNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KCiAgICA8IS0tIEdvbGQgZ3JhZGllbnQgZm9yIEcgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmZDE2NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZjZiMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CgogICAgPCEtLSBJbm5lciBnbG93IGZpbHRlciAtLT4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI4IiByZXN1bHQ9ImJsdXIiLz4KICAgICAgPGZlTWVyZ2U+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJibHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgoKICAgIDxmaWx0ZXIgaWQ9InNvZnRnbG93IiB4PSItNTAlIiB5PSItNTAlIiB3aWR0aD0iMjAwJSIgaGVpZ2h0PSIyMDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImJsdXIiLz4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz4KICAgICAgPC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CgogICAgPCEtLSBDbGlwIGZvciByb3VuZGVkIHNxdWFyZSAtLT4KICAgIDxjbGlwUGF0aCBpZD0iaWNvbkNsaXAiPgogICAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgcnk9IjExMCIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CgogIDxnIGNsaXAtcGF0aD0idXJsKCNpY29uQ2xpcCkiPgogICAgPCEtLSBCYXNlIGJhY2tncm91bmQgLS0+CiAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZ0dyYWQpIi8+CgogICAgPCEtLSBTdWJ0bGUgZ3JpZCBsaW5lcyAtLT4KICAgIDxnIG9wYWNpdHk9IjAuMDYiIHN0cm9rZT0iIzAwZTVmZiIgc3Ryb2tlLXdpZHRoPSIxIj4KICAgICAgPGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI1MTIiIHkyPSIxMjgiLz4KICAgICAgPGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI1MTIiIHkyPSIyNTYiLz4KICAgICAgPGxpbmUgeDE9IjAiIHkxPSIzODQiIHgyPSI1MTIiIHkyPSIzODQiLz4KICAgICAgPGxpbmUgeDE9IjEyOCIgeTE9IjAiIHgyPSIxMjgiIHkyPSI1MTIiLz4KICAgICAgPGxpbmUgeDE9IjI1NiIgeTE9IjAiIHgyPSIyNTYiIHkyPSI1MTIiLz4KICAgICAgPGxpbmUgeDE9IjM4NCIgeTE9IjAiIHgyPSIzODQiIHkyPSI1MTIiLz4KICAgIDwvZz4KCiAgICA8IS0tIE91dGVyIGdsb3cgcmluZyAtLT4KICAgIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTkwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYWNjZW50R3JhZCkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zIiBmaWx0ZXI9InVybCgjc29mdGdsb3cpIi8+CgogICAgPCEtLSBJbm5lciBjaXJjbGUgYmcgLS0+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE3MCIgZmlsbD0iIzEzMTcxZiIvPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhY2NlbnRHcmFkKSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjYiLz4KCiAgICA8IS0tIENpcmN1aXQtbGlrZSBkZWNvcmF0aXZlIGFyY3MgLS0+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBlNWZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjEyIDgiIG9wYWNpdHk9IjAuMiIvPgoKICAgIDwhLS0gQ29ybmVyIGFjY2VudCBkb3RzIC0tPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iOTYiIHI9IjUiIGZpbGw9IiMwMGU1ZmYiIG9wYWNpdHk9IjAuNyIvPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNDE2IiByPSI1IiBmaWxsPSIjN2IyZmY3IiBvcGFjaXR5PSIwLjciLz4KICAgIDxjaXJjbGUgY3g9Ijk2IiBjeT0iMjU2IiByPSI1IiBmaWxsPSIjZmZkMTY2IiBvcGFjaXR5PSIwLjUiLz4KICAgIDxjaXJjbGUgY3g9IjQxNiIgY3k9IjI1NiIgcj0iNSIgZmlsbD0iI2ZmNmIzNSIgb3BhY2l0eT0iMC41Ii8+CgogICAgPCEtLSBCaWcgIkciIGxldHRlciAtLT4KICAgIDx0ZXh0CiAgICAgIHg9IjI1NiIKICAgICAgeT0iMzEwIgogICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICBmb250LWZhbWlseT0iJ0dlb3JnaWEnLCAnVGltZXMgTmV3IFJvbWFuJywgc2VyaWYiCiAgICAgIGZvbnQtc2l6ZT0iMjIwIgogICAgICBmb250LXdlaWdodD0iOTAwIgogICAgICBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIKICAgICAgZmlsdGVyPSJ1cmwoI2dsb3cpIgogICAgICBvcGFjaXR5PSIwLjk1IgogICAgPkc8L3RleHQ+CgogICAgPCEtLSBDeWFuIGhvcml6b250YWwgYmFyIG92ZXJsYXkgb24gRyAodGhlICJvcGVuIiBvZiB0aGUgRykgLS0+CiAgICA8cmVjdCB4PSIyNDgiIHk9IjIzNSIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzAwZTVmZiIgb3BhY2l0eT0iMC45IiBmaWx0ZXI9InVybCgjZ2xvdykiLz4KCiAgICA8IS0tIEdBVEUgbGFiZWwgYmVsb3cgLS0+CiAgICA8dGV4dAogICAgICB4PSIyNTYiCiAgICAgIHk9IjM3NSIKICAgICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsIG1vbm9zcGFjZSIKICAgICAgZm9udC1zaXplPSIzNiIKICAgICAgZm9udC13ZWlnaHQ9IjcwMCIKICAgICAgbGV0dGVyLXNwYWNpbmc9IjE4IgogICAgICBmaWxsPSIjMDBlNWZmIgogICAgICBvcGFjaXR5PSIwLjkiCiAgICA+R0FURTwvdGV4dD4KCiAgICA8IS0tIDIwMjYgdGlueSBsYWJlbCAtLT4KICAgIDx0ZXh0CiAgICAgIHg9IjI1NiIKICAgICAgeT0iNDA4IgogICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICBmb250LWZhbWlseT0iJ0NvdXJpZXIgTmV3JywgbW9ub3NwYWNlIgogICAgICBmb250LXNpemU9IjIwIgogICAgICBsZXR0ZXItc3BhY2luZz0iOCIKICAgICAgZmlsbD0iIzZiNzY4OCIKICAgICAgb3BhY2l0eT0iMC44IgogICAgPjIwMjY8L3RleHQ+CgogICAgPCEtLSBTbWFsbCB0aW1lciBhcmMgYXQgdG9wIG9mIGNpcmNsZSDigJQgZGVjb3JhdGl2ZSAtLT4KICAgIDxwYXRoIGQ9Ik0gMjEwIDEwNiBBIDYyIDYyIDAgMCAxIDMwMiAxMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDE2NiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC42Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9IjMwMiwxMDYgMjk1LDk2IDMxMCw5OCIgZmlsbD0iI2ZmZDE2NiIgb3BhY2l0eT0iMC42Ii8+CgogIDwvZz4KPC9zdmc+">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --card: #161a22;
+  --border: #252b38;
+  --accent: #00e5ff;
+  --accent2: #ff6b35;
+  --gold: #ffd166;
+  --text: #e8ecf0;
+  --muted: #6b7688;
+  --success: #06d6a0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orb */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .header .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--text) 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header .year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    -webkit-text-fill-color: var(--accent2);
+    display: block;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* TIMER */
+  .timer-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.5s ease 0.2s both;
+  }
+
+  .timer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .timer-display.warning { color: var(--accent2); animation: pulse 1s infinite; }
+  .timer-display.danger { color: #ff3d5a; animation: pulse 0.5s infinite; }
+
+  .timer-progress {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 1.5rem;
+    overflow: hidden;
+  }
+
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), #7b2ff7);
+    border-radius: 2px;
+    transition: width 1s linear, background 0.5s;
+  }
+
+  /* SECTION CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card.active::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .card.active .step-num {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .card.done .step-num {
+    background: var(--success);
+    color: var(--bg);
+  }
+
+  .card-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card.active .card-title { color: var(--text); }
+
+  /* MODE BUTTONS */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .mode-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mode-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent), #7b2ff7);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .mode-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .mode-btn.selected { border-color: var(--accent); background: rgba(0,229,255,0.07); }
+
+  .mode-btn .mode-icon {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .mode-btn .mode-name {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .mode-btn .mode-desc {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .mode-btn.selected .mode-name { color: var(--accent); }
+
+  /* PAPER GRID */
+  .paper-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .paper-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .paper-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .paper-btn.selected { border-color: var(--gold); background: rgba(255,209,102,0.07); }
+
+  .paper-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-cs { background: rgba(0,229,255,0.15); color: var(--accent); }
+  .tag-da { background: rgba(255,107,53,0.15); color: var(--accent2); }
+
+  .paper-info .paper-name {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .paper-info .paper-meta {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .paper-btn.selected .paper-name { color: var(--gold); }
+
+  /* START SECTION */
+  .start-section {
+    background: linear-gradient(135deg, rgba(0,229,255,0.05), rgba(123,47,247,0.05));
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    display: none;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .start-section.visible { display: block; }
+
+  .start-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .start-section .start-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  .start-meta span {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ACTION BUTTONS */
+  .actions {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.5s ease 0.4s both;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover::after { opacity: 1; }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-confirm {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-confirm:hover { border-color: var(--success); color: var(--success); }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--accent) 0%, #0099bb 100%);
+    color: var(--bg);
+    box-shadow: 0 0 24px rgba(0,229,255,0.3);
+  }
+
+  .btn-next:hover { box-shadow: 0 0 36px rgba(0,229,255,0.5); transform: translateY(-1px); }
+  .btn-next:disabled {
+    background: var(--border);
+    color: var(--muted);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Check icon */
+  .check { display: none; width: 14px; height: 14px; }
+  .selected .check { display: inline-block; }
+
+
+  .app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    display: block;
+    margin: 0 auto 1rem;
+    box-shadow: 0 0 32px rgba(0,229,255,0.25), 0 8px 32px rgba(0,0,0,0.5);
+    animation: fadeDown 0.5s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.3s; }
+  .card:nth-child(2) { animation-delay: 0.45s; }
+
+  .confirmed-banner {
+    display: none;
+    background: rgba(6,214,160,0.1);
+    border: 1px solid rgba(6,214,160,0.3);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    color: var(--success);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .confirmed-banner.show { display: block; }
+
+</style>
+</head>
+<body>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log("Service Worker Registered"));
+}
+</script>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img class="app-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPGRlZnM+CiAgICA8IS0tIEJhY2tncm91bmQgZ3JhZGllbnQgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnR3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTBjMTAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMTExODIwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgoKICAgIDwhLS0gQWNjZW50IGdsb3cgZ3JhZGllbnQgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBlNWZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdiMmZmNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KCiAgICA8IS0tIEdvbGQgZ3JhZGllbnQgZm9yIEcgLS0+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGRHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmZDE2NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZjZiMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CgogICAgPCEtLSBJbm5lciBnbG93IGZpbHRlciAtLT4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI4IiByZXN1bHQ9ImJsdXIiLz4KICAgICAgPGZlTWVyZ2U+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJibHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgoKICAgIDxmaWx0ZXIgaWQ9InNvZnRnbG93IiB4PSItNTAlIiB5PSItNTAlIiB3aWR0aD0iMjAwJSIgaGVpZ2h0PSIyMDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImJsdXIiLz4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz4KICAgICAgPC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CgogICAgPCEtLSBDbGlwIGZvciByb3VuZGVkIHNxdWFyZSAtLT4KICAgIDxjbGlwUGF0aCBpZD0iaWNvbkNsaXAiPgogICAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMCIgcnk9IjExMCIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CgogIDxnIGNsaXAtcGF0aD0idXJsKCNpY29uQ2xpcCkiPgogICAgPCEtLSBCYXNlIGJhY2tncm91bmQgLS0+CiAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZ0dyYWQpIi8+CgogICAgPCEtLSBTdWJ0bGUgZ3JpZCBsaW5lcyAtLT4KICAgIDxnIG9wYWNpdHk9IjAuMDYiIHN0cm9rZT0iIzAwZTVmZiIgc3Ryb2tlLXdpZHRoPSIxIj4KICAgICAgPGxpbmUgeDE9IjAiIHkxPSIxMjgiIHgyPSI1MTIiIHkyPSIxMjgiLz4KICAgICAgPGxpbmUgeDE9IjAiIHkxPSIyNTYiIHgyPSI1MTIiIHkyPSIyNTYiLz4KICAgICAgPGxpbmUgeDE9IjAiIHkxPSIzODQiIHgyPSI1MTIiIHkyPSIzODQiLz4KICAgICAgPGxpbmUgeDE9IjEyOCIgeTE9IjAiIHgyPSIxMjgiIHkyPSI1MTIiLz4KICAgICAgPGxpbmUgeDE9IjI1NiIgeTE9IjAiIHgyPSIyNTYiIHkyPSI1MTIiLz4KICAgICAgPGxpbmUgeDE9IjM4NCIgeTE9IjAiIHgyPSIzODQiIHkyPSI1MTIiLz4KICAgIDwvZz4KCiAgICA8IS0tIE91dGVyIGdsb3cgcmluZyAtLT4KICAgIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTkwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYWNjZW50R3JhZCkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zIiBmaWx0ZXI9InVybCgjc29mdGdsb3cpIi8+CgogICAgPCEtLSBJbm5lciBjaXJjbGUgYmcgLS0+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE3MCIgZmlsbD0iIzEzMTcxZiIvPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhY2NlbnRHcmFkKSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjYiLz4KCiAgICA8IS0tIENpcmN1aXQtbGlrZSBkZWNvcmF0aXZlIGFyY3MgLS0+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBlNWZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjEyIDgiIG9wYWNpdHk9IjAuMiIvPgoKICAgIDwhLS0gQ29ybmVyIGFjY2VudCBkb3RzIC0tPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iOTYiIHI9IjUiIGZpbGw9IiMwMGU1ZmYiIG9wYWNpdHk9IjAuNyIvPgogICAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNDE2IiByPSI1IiBmaWxsPSIjN2IyZmY3IiBvcGFjaXR5PSIwLjciLz4KICAgIDxjaXJjbGUgY3g9Ijk2IiBjeT0iMjU2IiByPSI1IiBmaWxsPSIjZmZkMTY2IiBvcGFjaXR5PSIwLjUiLz4KICAgIDxjaXJjbGUgY3g9IjQxNiIgY3k9IjI1NiIgcj0iNSIgZmlsbD0iI2ZmNmIzNSIgb3BhY2l0eT0iMC41Ii8+CgogICAgPCEtLSBCaWcgIkciIGxldHRlciAtLT4KICAgIDx0ZXh0CiAgICAgIHg9IjI1NiIKICAgICAgeT0iMzEwIgogICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICBmb250LWZhbWlseT0iJ0dlb3JnaWEnLCAnVGltZXMgTmV3IFJvbWFuJywgc2VyaWYiCiAgICAgIGZvbnQtc2l6ZT0iMjIwIgogICAgICBmb250LXdlaWdodD0iOTAwIgogICAgICBmaWxsPSJ1cmwoI2dvbGRHcmFkKSIKICAgICAgZmlsdGVyPSJ1cmwoI2dsb3cpIgogICAgICBvcGFjaXR5PSIwLjk1IgogICAgPkc8L3RleHQ+CgogICAgPCEtLSBDeWFuIGhvcml6b250YWwgYmFyIG92ZXJsYXkgb24gRyAodGhlICJvcGVuIiBvZiB0aGUgRykgLS0+CiAgICA8cmVjdCB4PSIyNDgiIHk9IjIzNSIgd2lkdGg9Ijk1IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzAwZTVmZiIgb3BhY2l0eT0iMC45IiBmaWx0ZXI9InVybCgjZ2xvdykiLz4KCiAgICA8IS0tIEdBVEUgbGFiZWwgYmVsb3cgLS0+CiAgICA8dGV4dAogICAgICB4PSIyNTYiCiAgICAgIHk9IjM3NSIKICAgICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsIG1vbm9zcGFjZSIKICAgICAgZm9udC1zaXplPSIzNiIKICAgICAgZm9udC13ZWlnaHQ9IjcwMCIKICAgICAgbGV0dGVyLXNwYWNpbmc9IjE4IgogICAgICBmaWxsPSIjMDBlNWZmIgogICAgICBvcGFjaXR5PSIwLjkiCiAgICA+R0FURTwvdGV4dD4KCiAgICA8IS0tIDIwMjYgdGlueSBsYWJlbCAtLT4KICAgIDx0ZXh0CiAgICAgIHg9IjI1NiIKICAgICAgeT0iNDA4IgogICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICBmb250LWZhbWlseT0iJ0NvdXJpZXIgTmV3JywgbW9ub3NwYWNlIgogICAgICBmb250LXNpemU9IjIwIgogICAgICBsZXR0ZXItc3BhY2luZz0iOCIKICAgICAgZmlsbD0iIzZiNzY4OCIKICAgICAgb3BhY2l0eT0iMC44IgogICAgPjIwMjY8L3RleHQ+CgogICAgPCEtLSBTbWFsbCB0aW1lciBhcmMgYXQgdG9wIG9mIGNpcmNsZSDigJQgZGVjb3JhdGl2ZSAtLT4KICAgIDxwYXRoIGQ9Ik0gMjEwIDEwNiBBIDYyIDYyIDAgMCAxIDMwMiAxMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDE2NiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC42Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9IjMwMiwxMDYgMjk1LDk2IDMxMCw5OCIgZmlsbD0iI2ZmZDE2NiIgb3BhY2l0eT0iMC42Ii8+CgogIDwvZz4KPC9zdmc+" alt="GATE Quiz Icon">
+    <div class="badge">Graduate Aptitude Test in Engineering</div>
+    <h1>GATE Quiz App<span class="year">2026</span></h1>
+    <p>Select your mode and paper to begin the challenge</p>
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer-bar">
+    <div>
+      <div class="timer-label">Duration</div>
+    </div>
+    <div class="timer-progress">
+      <div class="timer-fill" id="timerFill"></div>
+    </div>
+    <div class="timer-display" id="timerDisplay">25:00</div>
+  </div>
+
+  <!-- STEP 1: MODE -->
+  <div class="card active" id="card1">
+    <div class="card-header">
+      <div class="step-num">1</div>
+      <div class="card-title">Select Mode</div>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-btn" onclick="selectMode(this, 'Practice')" id="mode-practice">
+        <span class="mode-icon">📚</span>
+        <span class="mode-name">Practice Mode</span>
+        <span class="mode-desc">No time pressure · Review answers</span>
+      </button>
+      <button class="mode-btn" onclick="selectMode(this, 'Exam')" id="mode-exam">
+        <span class="mode-icon">⏱️</span>
+        <span class="mode-name">Exam Mode</span>
+        <span class="mode-desc">Timed · Simulates real GATE</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2: PAPER -->
+  <div class="card" id="card2">
+    <div class="card-header">
+      <div class="step-num">2</div>
+      <div class="card-title">Select Question Paper</div>
+    </div>
+    <div class="paper-grid">
+      <button class="paper-btn" onclick="selectPaper(this, 'CS_1')">
+        <span class="paper-tag tag-cs">CS</span>
+        <div class="paper-info">
+          <span class="paper-name">CS — Paper 1</span>
+          <span class="paper-meta">Computer Science · Set 1</span>
+        </div>
+      </button>
+      <button class="paper-btn" onclick="selectPaper(this, 'CS_2')">
+        <span class="paper-tag tag-cs">CS</span>
+        <div class="paper-info">
+          <span class="paper-name">CS — Paper 2</span>
+          <span class="paper-meta">Computer Science · Set 2</span>
+        </div>
+      </button>
+      <button class="paper-btn" onclick="selectPaper(this, 'DA_1')">
+        <span class="paper-tag tag-da">DA</span>
+        <div class="paper-info">
+          <span class="paper-name">DA — Paper 1</span>
+          <span class="paper-meta">Data Analytics · Set 1</span>
+        </div>
+      </button>
+      <button class="paper-btn" onclick="selectPaper(this, 'DA_2')">
+        <span class="paper-tag tag-da">DA</span>
+        <div class="paper-info">
+          <span class="paper-name">DA — Paper 2</span>
+          <span class="paper-meta">Data Analytics · Set 2</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- START YOUR QUIZ -->
+  <div class="start-section" id="startSection">
+    <h2>▶ Start Your Quiz</h2>
+    <p class="start-meta">Mode: <span id="selectedModeLabel">—</span> &nbsp;|&nbsp; Paper: <span id="selectedPaperLabel">—</span> &nbsp;|&nbsp; Time: <span>25 mins</span></p>
+  </div>
+
+  <!-- CONFIRMED BANNER -->
+  <div class="confirmed-banner" id="confirmedBanner">✔ Selection confirmed — you're ready to begin!</div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="actions">
+    <button class="btn btn-confirm" onclick="confirmSelection()">Confirm</button>
+    <button class="btn btn-next" id="nextBtn" disabled onclick="startQuiz()">Next →</button>
+  </div>
+
+</div>
+
+<script>
+  let selectedMode = null;
+  let selectedPaper = null;
+  let confirmed = false;
+
+  // Timer state (25 min = 1500s)
+  const TOTAL = 1500;
+  let remaining = TOTAL;
+  let timerRunning = false;
+  let timerInterval = null;
+
+  function updateTimer() {
+    const mins = Math.floor(remaining / 60);
+    const secs = remaining % 60;
+    const display = document.getElementById('timerDisplay');
+    const fill = document.getElementById('timerFill');
+    display.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+
+    const pct = (remaining / TOTAL) * 100;
+    fill.style.width = pct + '%';
+
+    if (pct <= 20) {
+      fill.style.background = 'linear-gradient(90deg, #ff3d5a, #ff6b35)';
+      display.className = 'timer-display danger';
+    } else if (pct <= 50) {
+      fill.style.background = 'linear-gradient(90deg, var(--accent2), #ffd166)';
+      display.className = 'timer-display warning';
+    }
+
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      display.textContent = '00:00';
+      alert("Time's up!");
+    } else {
+      remaining--;
+    }
+  }
+
+  function selectMode(btn, mode) {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedMode = mode;
+    document.getElementById('card1').classList.add('done');
+    document.getElementById('card2').classList.add('active');
+    checkReady();
+  }
+
+  function selectPaper(btn, paper) {
+    document.querySelectorAll('.paper-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedPaper = paper;
+    document.getElementById('card2').classList.add('done');
+    checkReady();
+  }
+
+  function checkReady() {
+    if (selectedMode && selectedPaper) {
+      const ss = document.getElementById('startSection');
+      ss.classList.add('visible');
+      document.getElementById('selectedModeLabel').textContent = selectedMode + ' Mode';
+      document.getElementById('selectedPaperLabel').textContent = selectedPaper.replace('_', ' — Paper ');
+    }
+  }
+
+  function confirmSelection() {
+    if (!selectedMode || !selectedPaper) {
+      alert('Please select both a mode and a question paper first.');
+      return;
+    }
+    confirmed = true;
+    document.getElementById('confirmedBanner').classList.add('show');
+    document.getElementById('nextBtn').disabled = false;
+  }
+
+  function startQuiz() {
+    if (!confirmed) return;
+    if (!timerRunning) {
+      timerRunning = true;
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+    alert(`Quiz started!\nMode: ${selectedMode}\nPaper: ${selectedPaper}\nGood luck! 🎯`);
+  }
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log("Service Worker Registered"));
+}
+</script>
+</body>
+</html>
